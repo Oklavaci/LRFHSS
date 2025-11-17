@@ -8,5 +8,5 @@ https://www.mathworks.com/matlabcentral/fileexchange/5428-frequency-hopping-spre
 https://www.mouser.com/pdfDocs/AN1200-64_LR-FHSS_system_performance_V1_2.pdf?srsltid=AfmBOorehoyUSJTpiMEby8a8-b1RUzeksalBfFPQEvDcLLadP82g8zXe
 https://news.rakwireless.com/lora-css-vs-lora-fhss/
 https://arxiv.org/pdf/2010.00491
-file:///C:/Users/suley/Downloads/rp002-1-0-4-regional-parameters.pdf
+rp002-1-0-4-regional-parameters
 https://ieeexplore.ieee.org/document/10605939
