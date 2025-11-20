@@ -7,10 +7,12 @@ rp002-1-0-4-regional-parameters
 ## Video Material
 https://www.semtech.com/company/video/company-lora-technology-video/a-crash-course-in-long-range-frequency-hopping-lr-fhss-spread-spectrum
 
+## Github
 https://github.com/MuhammadAsadUllah1/Analysis-and-Simulation-of-LoRaWAN-LR-FHSS
 
 https://github.com/jumanamirza/LR-FHSS-receiver
 
+## Misc
 https://www.mathworks.com/matlabcentral/answers/1968239-how-to-create-a-fhss-system-in-simulink
 
 https://www.mathworks.com/matlabcentral/fileexchange/5428-frequency-hopping-spread-spectrum-direct-sequence-spread-spectrum-and-cdma
@@ -19,6 +21,7 @@ https://www.mouser.com/pdfDocs/AN1200-64_LR-FHSS_system_performance_V1_2.pdf?srs
 
 https://news.rakwireless.com/lora-css-vs-lora-fhss
 
+## Articles
 https://arxiv.org/pdf/2010.00491
 
 https://ieeexplore.ieee.org/document/10605939
