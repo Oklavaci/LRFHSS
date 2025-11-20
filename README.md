@@ -4,6 +4,9 @@ LRFHSS FULL TX RX IMPLEMENTATION ON SDR &amp; MATLAB
 
 rp002-1-0-4-regional-parameters
 
+## Video Material
+https://www.semtech.com/company/video/company-lora-technology-video/a-crash-course-in-long-range-frequency-hopping-lr-fhss-spread-spectrum
+
 https://github.com/MuhammadAsadUllah1/Analysis-and-Simulation-of-LoRaWAN-LR-FHSS
 
 https://github.com/jumanamirza/LR-FHSS-receiver
