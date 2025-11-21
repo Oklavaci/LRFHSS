@@ -7,22 +7,22 @@ clear;
 msg_bits = repmat([1 0 1 0], 1, 64).';
 
 %% PHY configuration (1 kbps profile)
-phyCfg.codeRate    = 1/3;          % or 1/6
-phyCfg.interleaveN = 48;           % 48 for 1 kbps, 96 for 137 bps
-phyCfg.bitsPerTone = 6;            % 6 bits per logical tone (64 active tones)
-phyCfg.hopSeed     = uint16(12345);
+cfg.codeRate    = 1/3;          % or 1/6
+cfg.interleaveN = 48;           % 48 for 1 kbps, 96 for 137 bps
+cfg.bitsPerTone = 6;            % 6 bits per logical tone (64 active tones)
+cfg.hopSeed     = uint16(12345);
 
-%% Waveform configuration (chirp-based)
-wfCfg.Fs      = 200e3;     % sample rate
-wfCfg.BW      = 50e3;      % total LR-FHSS band modeled
-wfCfg.Tsym    = 0.008;     % hop duration (8 ms)
-wfCfg.useChirp = true;
-wfCfg.chirpBW = 10e3;      % chirp sweep per hop
-wfCfg.up      = true;      % up-chirp
+%% Generate physical tone sequence
+[physTone, details] = lr_fhss_tx_bits(msg_bits, cfg);
 
-% Generate chirp-based waveform and details via the shared helper
-[tx_bb, details] = lr_fhss_tx_waveform(msg_bits, phyCfg, wfCfg);
-Fs = wfCfg.Fs;  % for plotting helpers below
+%% Waveform generation (baseband I/Q)
+Fs     = 200e3;     % sample rate
+BW     = 50e3;      % total LR-FHSS band modeled
+Tsym   = 0.008;     % hop duration (8 ms)
+chirpBW = 10e3;     % chirp sweep per hop
+up     = 1;         % up-chirp
+
+[tx_bb, t_sym] = lr_fhss_chirp_waveform(physTone, Fs, BW, Tsym, chirpBW, up);
 
 %% Display chain lengths for quick sanity checks
 fprintf('Payload bits       : %d\n', numel(details.payload_bits));
@@ -31,7 +31,7 @@ fprintf('Convolutional bits : %d\n', numel(details.conv_bits));
 fprintf('Repetition bits    : %d\n', numel(details.rep_bits));
 fprintf('Interleaved bits   : %d\n', numel(details.interleaved_bits));
 fprintf('Tone symbols       : %d\n', numel(details.tone_idx));
-fprintf('Physical tones     : %d\n', numel(details.physTone));
+fprintf('Physical tones     : %d\n', numel(physTone));
 
 
 %% plots:
