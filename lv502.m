@@ -1,50 +1,37 @@
+%% LR-FHSS transmitter (chirp waveform) demo
+% Run the PHY chain and synthesize a chirp-like LR-FHSS baseband signal.
+
 clear;
+
 %% Message
 msg_bits = repmat([1 0 1 0], 1, 64).';
 
-%% Source
-%LR-FHSS PHY expects already-formed payload bits. Source encoding is not part of LRFHSS PHY
-source_bits = msg_bits;
-    
-%% Whitening / Encryption
-whitened_bits = lr_fhss_whiten(source_bits);
+%% PHY configuration (1 kbps profile)
+phyCfg.codeRate    = 1/3;          % or 1/6
+phyCfg.interleaveN = 48;           % 48 for 1 kbps, 96 for 137 bps
+phyCfg.bitsPerTone = 6;            % 6 bits per logical tone (64 active tones)
+phyCfg.hopSeed     = uint16(12345);
 
-%% Convolutional Encoding (rate 1/2, K=5)
-conv_bits = lr_fhss_conv_encoder(whitened_bits);
+%% Waveform configuration (chirp-based)
+wfCfg.Fs      = 200e3;     % sample rate
+wfCfg.BW      = 50e3;      % total LR-FHSS band modeled
+wfCfg.Tsym    = 0.008;     % hop duration (8 ms)
+wfCfg.useChirp = true;
+wfCfg.chirpBW = 10e3;      % chirp sweep per hop
+wfCfg.up      = true;      % up-chirp
 
-%% Repetition
-CR = 1/3;    % or 1/6
-rep_bits = lr_fhss_repetition(conv_bits, CR);
+% Generate chirp-based waveform and details via the shared helper
+[tx_bb, details] = lr_fhss_tx_waveform(msg_bits, phyCfg, wfCfg);
+Fs = wfCfg.Fs;  % for plotting helpers below
 
-%% Interleaving
-Nblock = 48;     % 1 kbps mode
-% Nblock = 96;   % 137 bps mode
-interleaved_bits = lr_fhss_full_interleave(rep_bits, Nblock);
-
-%% Tone Mapping (bits → tone indices)
-% Ensure bit length divisible by bitsPerTone
-rembits = mod(length(interleaved_bits), bitsPerTone);
-
-if rembits ~= 0
-    pad = bitsPerTone - rembits;     % how many bits to add
-    interleaved_bits = padBitsForMapper(interleaved_bits, bitsPerTone);
-end
-
-bitsPerTone = 6;      % 1kbps mode (64 active tones)
-tone_idx = lr_fhss_mapper(interleaved_bits, bitsPerTone);
-
-%% Hopping
-hopSeed = uint16(12345);   % placeholder, normally from DevAddr+FCnt
-physTone = lr_fhss_hopping(tone_idx, hopSeed);
-
-%% Waveform generation (baseband I/Q)
-Fs    = 200e3;      % example
-BW    = 50e3;       % total simulated LR-FHSS band
-Tsym  = 0.008;      % 8 ms hop
-chirpBW = 10e3;     % each chirp sweeps 10 kHz inside BW
-up    = 1;          % up-chirp
-
-[tx_bb, t_sym] = lr_fhss_chirp_waveform(physTone, Fs, BW, Tsym, chirpBW, up);
+%% Display chain lengths for quick sanity checks
+fprintf('Payload bits       : %d\n', numel(details.payload_bits));
+fprintf('Whitened bits      : %d\n', numel(details.whitened_bits));
+fprintf('Convolutional bits : %d\n', numel(details.conv_bits));
+fprintf('Repetition bits    : %d\n', numel(details.rep_bits));
+fprintf('Interleaved bits   : %d\n', numel(details.interleaved_bits));
+fprintf('Tone symbols       : %d\n', numel(details.tone_idx));
+fprintf('Physical tones     : %d\n', numel(details.physTone));
 
 
 %% plots:
