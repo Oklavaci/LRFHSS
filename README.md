@@ -1,8 +1,12 @@
 # LRFHSS
 LRFHSS FULL TX RX IMPLEMENTATION ON SDR &amp; MATLAB
 
-
+## Official Docs
 rp002-1-0-4-regional-parameters
+
+Semtech Application Note AN1200.81: Doppler Immunity of the LR-FHSS Modem 
+
+Semtech Application Note AN1200.64: LR-FHSS System Performance 
 
 ## Video Material
 https://www.semtech.com/company/video/company-lora-technology-video/a-crash-course-in-long-range-frequency-hopping-lr-fhss-spread-spectrum
