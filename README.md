@@ -8,13 +8,13 @@ Semtech Application Note AN1200.81: Doppler Immunity of the LR-FHSS Modem
 
 Semtech Application Note AN1200.64: LR-FHSS System Performance 
 
-## Video Material
-https://www.semtech.com/company/video/company-lora-technology-video/a-crash-course-in-long-range-frequency-hopping-lr-fhss-spread-spectrum
-
 ## Github
 https://github.com/MuhammadAsadUllah1/Analysis-and-Simulation-of-LoRaWAN-LR-FHSS
 
 https://github.com/jumanamirza/LR-FHSS-receiver
+
+## Video Material
+https://www.semtech.com/company/video/company-lora-technology-video/a-crash-course-in-long-range-frequency-hopping-lr-fhss-spread-spectrum
 
 ## Misc
 https://www.mathworks.com/matlabcentral/answers/1968239-how-to-create-a-fhss-system-in-simulink
