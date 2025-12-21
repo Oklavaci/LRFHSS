@@ -13,7 +13,7 @@ whitened_bits = lr_fhss_whiten(source_bits);
 conv_bits = lr_fhss_conv_encoder(whitened_bits);
 
 %% Repetition
-CR = 1/3;    % or 1/6
+CR = 1/3;    % or 2/3
 rep_bits = lr_fhss_repetition(conv_bits, CR);
 
 %% Interleaving
@@ -22,6 +22,7 @@ Nblock = 48;     % 1 kbps mode
 interleaved_bits = lr_fhss_full_interleave(rep_bits, Nblock);
 
 %% Tone Mapping (bits → tone indices)
+bitsPerTone = 6;
 % Ensure bit length divisible by bitsPerTone
 rembits = mod(length(interleaved_bits), bitsPerTone);
 
@@ -30,7 +31,6 @@ if rembits ~= 0
     interleaved_bits = padBitsForMapper(interleaved_bits, bitsPerTone);
 end
 
-bitsPerTone = 6;      % 1kbps mode (64 active tones)
 tone_idx = lr_fhss_mapper(interleaved_bits, bitsPerTone);
 
 %% Hopping
