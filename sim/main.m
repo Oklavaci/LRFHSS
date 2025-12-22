@@ -27,12 +27,12 @@ hop_sequence_id = randi([0, params.num_hop_seq-1]); % any value < params.num_hop
             payload_bytes );
 
 %% -------- Generate waveform --------
-Fs = 1e6;   % sample rate (>= hopping BW)
+Fs = 1e5;   % sample rate (>= hopping BW)
 tx = lr_fhss_generate_waveform(frame, params, Fs);
 
 %% -------- Visualization --------
 figure;
-spectrogram(tx, 2048, 768, 4096, Fs, 'centered','yaxis');
+spectrogram(tx, 1024, 768, 4096, Fs, 'centered','yaxis');
 title('LR-FHSS TX Spectrogram');
 xlabel('Time (s)');
 ylabel('Frequency (kHz)');
