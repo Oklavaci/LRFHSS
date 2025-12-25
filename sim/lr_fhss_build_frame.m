@@ -17,7 +17,20 @@ white_bits = reshape(de2bi(white_bytes, 8, 'left-msb').', [], 1); % Bytes → bi
 [fec_bits, ~] = lr_fhss_conv_encode_1_3(white_bits, 0);
 
 %% ---- Interleaving ----
-int_bits = lr_fhss_payload_interleave(fec_bits, params.interleave_blk);
+%% ---- Ensure interleaver block alignment ----
+Nblock = params.interleave_blk;
+
+L = numel(fec_bits);
+rem = mod(L, Nblock);
+
+if rem ~= 0
+    pad = Nblock - rem;
+    fec_bits = [fec_bits; zeros(pad,1,'uint8')];
+end
+
+%% ---- Interleaving ----
+int_bits = lr_fhss_payload_interleave(fec_bits, Nblock);
+
 
 %% ---- Bit → tone mapping ----
 tone_idx = lr_fhss_bit_to_tone(int_bits, params.bits_per_tone);

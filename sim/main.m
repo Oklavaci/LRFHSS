@@ -15,7 +15,7 @@ if rem ~= 0
 end
 
 payload_bytes = uint8(reshape(payload_bits,8,[]).');
-payload_bytes = bi2de(payload_bytes,'left-msb');
+payload_bytes = uint8(bi2de(payload_bytes,'left-msb'));
 
 % hop sequence ID (random in valid range)
 hop_sequence_id = randi([0, params.num_hop_seq-1]); % any value < params.num_hop_seq
