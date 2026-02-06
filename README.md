@@ -3,6 +3,7 @@ LRFHSS FULL TX RX IMPLEMENTATION ON SDR &amp; MATLAB
 
 [Payload] → [CRC16] → [Whitening] → [Conv Encoder 1/3] → [Puncture] → [Interleave] → [Bit-to-Tone Mapping] → [Hopping Engine] → [Tone Index Stream] → [Frequency Stream] → [Waveform]
 
+PHDR → CRC8 → Conv 1/2 → Mapper → Header repetition (freq diversity)
 
 ## Official Docs
 rp002-1-0-4-regional-parameters
